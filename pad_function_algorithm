@@ -1,0 +1,15 @@
+def my_pad(self,eski_matrix,pad_size,value):
+
+        eski_satir_sayisi = len(eski_matrix)    #girilen matrisin sutun sayısı
+        eski_sutun_sayisi = len(eski_matrix[0]) #girilen matrisin satır sayısı
+
+        yeni_sutun_sayisi  = eski_sutun_sayisi + (pad_size * 2) 
+        yeni_satir_sayisi = eski_satir_sayisi + (pad_size * 2)
+
+        pad_matrixi = self.my_full(yeni_satir_sayisi , yeni_sutun_sayisi , value=value)  # istenilen değer ile etrafı doldurulmuş yeni matrix
+
+        for a in range (0,eski_satir_sayisi):
+            for b in range(0,eski_sutun_sayisi):
+                pad_matrixi[pad_size + a][pad_size + b]  = eski_matrix[a][b]
+
+        return pad_matrixi
